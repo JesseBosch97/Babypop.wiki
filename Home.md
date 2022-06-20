@@ -4,7 +4,9 @@ Welcome to the Babypop wiki!
 Most of these diagrams were created with plantuml. The source code for plantuml can be found at LINK HERE, should you wish the make changes and regenerate the diagram.
 
 ## Use Case diagram
-To provide medical students with automatic and real-time feedback on their CPR performance on the BabyPatientSimulator a system must be designed with the functionality displayed in the Use Case diagram below.
+![feedback-usecase](https://user-images.githubusercontent.com/78701533/174582156-87478629-ba98-47d5-8593-f5633b0b699a.png)
+
+To provide medical students with automatic and real-time feedback on their CPR performance on the BabyPatientSimulator a system must be designed with the functionality displayed in the Use Case diagram above.
 
 The Use Case diagram shows the actors that interact with the FeedbackDevice. They are represented by the people symbols outside the square. The Use Cases are a specific functionality connected to an actor. They are represented by ovals inside the box.
 
@@ -14,11 +16,11 @@ There are two primary actors on the left and one secondary actor on the right. T
 * The Student performs CPR on the BabyPatientSimulator and receives feedback from the FeedbackDevice.
 * The BabyPatientSimulator sends the data from its sensors to the FeedbackDevice.
 
-![feedback-usecase](https://user-images.githubusercontent.com/78701533/174582156-87478629-ba98-47d5-8593-f5633b0b699a.png)
 
+## User input 
+![scherm](https://user-images.githubusercontent.com/78701533/174582927-f08388a8-c368-41df-8feb-991ef971c41e.PNG)
 
-
-## System input
+## Data input
 ![input](https://user-images.githubusercontent.com/78701533/174580231-b2bd0d85-dc1f-4c6e-8ef8-463b7c1963e8.png)
 
 
