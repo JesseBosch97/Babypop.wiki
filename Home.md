@@ -1,5 +1,25 @@
 Welcome to the Babypop wiki!
 
+# GUI
+![scherm](https://user-images.githubusercontent.com/78701533/174582927-f08388a8-c368-41df-8feb-991ef971c41e.PNG)
+
+The image above shows the GUI of the Baby Patient Simulator application. 
+
+To help students perform baby CPR during a practise session or an examination we made an application that gives real-time audio feedback on the different CPR actions.
+
+So far, the four actions of CPR to be evaluated are:
+-	Chest compressions (feedback on bpm and depth)
+-	Ventilations (feedback on volume and time of ventilation)
+-	Finger position over heart 
+-	Head position 
+
+These actions are individually selectable to focus on one or more areas of the CPR. The allowed error on wrongful actions can be scaled to find the optimum trade-off between too much feedback and not enough.
+Too much feedback can annoy more than help the student. Not enough feedback is dangerous as it can cause the students to learn the wrong technique and then applying that to a real baby. 
+The voices themselves are configurable between male and female. At the moment, text-to-speech samples are used. When a definitive word list is compiled after testing with students, real voices can be recorded.
+
+
+
+
 # Software diagrams
 Most of these diagrams were created with plantuml. The source code for plantuml can be found at LINK HERE, should you wish the make changes and regenerate the diagram.
 
@@ -57,10 +77,14 @@ If desired, the header and separation characters can be changed simply by changi
 
 
 
+### evaluateCompression
+![evaluate-compression](https://user-images.githubusercontent.com/78701533/175031388-3f15affd-899c-4a36-9e0f-5659fa3a671c.png)
+
+After serial data string has been converted to a specific CPR object with individual values, the evaluation takes place. First, the difference between the actual value and the desired value is stored in an accumulatedError variable. The evaluateCompression() function checks if the accumulated error has crossed a certain threshold, and returns the appropriate feedbackType. 
 
 
-## User input 
-![scherm](https://user-images.githubusercontent.com/78701533/174582927-f08388a8-c368-41df-8feb-991ef971c41e.PNG)
+
+
 
 
 
@@ -76,29 +100,30 @@ If desired, the header and separation characters can be changed simply by changi
 ## Class diagrams
 The software has the following classes:
 
-### CprTypes
+### CprTypes.cpp
 ![cpr-types](https://user-images.githubusercontent.com/78701533/174453114-f280b486-7729-4067-b05c-c7b1972e0d02.png)
 
-### FeedbackInteractor
-![FeedbackInteractor](https://user-images.githubusercontent.com/78701533/174453119-ed77a223-aad6-4cd1-bc64-87f6c87350de.png)
-
-### CompressionFeedback
-![CompressionFeedback](https://user-images.githubusercontent.com/78701533/174453128-6b05af9a-af48-4a45-bced-053c3b2860b3.png)
-
-### VentilationFeedback
-![VentilationFeedback](https://user-images.githubusercontent.com/78701533/174453127-cd9beadc-7ffc-4286-8446-2bf401b9d4af.png)
-
-### SerialData
+### SerialData.cpp
 ![SerialData](https://user-images.githubusercontent.com/78701533/174453124-55f8857d-fe8e-433b-a396-d34e950a134e.png)
 
+### FeedbackInteractor.cpp
+![FeedbackInteractor](https://user-images.githubusercontent.com/78701533/174453119-ed77a223-aad6-4cd1-bc64-87f6c87350de.png)
+
+### CompressionFeedback.cpp
+![CompressionFeedback](https://user-images.githubusercontent.com/78701533/174453128-6b05af9a-af48-4a45-bced-053c3b2860b3.png)
+
+### VentilationFeedback.cpp
+![VentilationFeedback](https://user-images.githubusercontent.com/78701533/174453127-cd9beadc-7ffc-4286-8446-2bf401b9d4af.png)
+
+
+
 ## Activity diagrams
-The following algorithms do most of the work:
+
 ### collectData
 ![collectData](https://user-images.githubusercontent.com/78701533/174453155-e399ae36-7572-4d7a-9130-841e0b5f5652.png)
 
 
-### evaluateCompression
-![evaluate-compression](https://user-images.githubusercontent.com/78701533/174453160-5c3b0804-f58f-4d32-b94e-7fa3ac95fa1c.png)
+
 
 
 
