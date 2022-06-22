@@ -16,19 +16,17 @@ There are two primary actors on the left and one secondary actor on the right. T
 * The Student performs CPR on the BabyPatientSimulator and receives feedback from the FeedbackDevice.
 * The BabyPatientSimulator sends the data from its sensors to the FeedbackDevice.
 
-
-## User input 
-![scherm](https://user-images.githubusercontent.com/78701533/174582927-f08388a8-c368-41df-8feb-991ef971c41e.PNG)
-
-## Data input
-![input](https://user-images.githubusercontent.com/78701533/174580231-b2bd0d85-dc1f-4c6e-8ef8-463b7c1963e8.png)
-
-
-
-
-
 ## Sequence diagram
-![sequence](https://user-images.githubusercontent.com/78701533/174453043-2b4ca003-057d-489b-bd79-406fa2b8d942.png)
+![sequence](https://user-images.githubusercontent.com/78701533/175017840-d5949d76-99dd-4494-98c1-5ee048d0c46b.png)
+
+The following five software components are needed to achieve the functionality of the previous use case diagram.
+* GUI: This will allow the instructor to press buttons to configure feedback and select voices.
+* RequestModel: When the instructor presses a button on the GUI, this will send the requests to the appropriate classes.
+* SerialPort: This will receive new serial data from a connected device.
+* SerialData: This will convert the string of serial data to CPR data objects with individual values.
+* FeedbackInteractor: This will evaluate the individual values and send the appropriate feedbackType to the AudioPlayer.
+* AudioPlayer: This will use the received feedBackType to create the corresponding sound URL to find the soundfile and play the sound.
+
 
 ## Dependency tree
 ![file-structure](https://user-images.githubusercontent.com/78701533/174452937-21980723-5504-4eec-97a9-c34f9ea2919d.png)
@@ -41,15 +39,37 @@ The green boxes represent real implemented classes.
 The blue boxes represent abstract interfaces. These can be seen as "blueprints" of desired behaviours that are inherited or implemented by its implementation class ending with "Impl".
 The red box represents just a plain cpp file with generic functions.
 
-The real classes at the top of each of the five branches communicate with each-other only through abstract classes(or interfaces). This makes each branch independent of the implementation detail of another branch. In other words, each branch does not know (or care) about the other branches except for a few virtual functions in the interfaces.
+The real classes at the top of each of the five branches communicate with each-other only through abstract classes(or interfaces). This decouples each branch from the others and they do not know (or care) about the other branches except for a few virtual functions in the interfaces. One of the advantages is that this makes the components individually testable.
 
-The SerialPortImpl class implements the SerialPort functionality and sends newly received data to the SerialData interface. 
+The cprTypes file has been omitted for clarity because this class is used by virtually all other classes as the main method of interclass communication.
 
-The SerialDataImpl class implements the SerialData functionality and talks to the FeedbackInteractor.
 
-The RequestModel holds the functionality that the user request by interacting with the GUI. 
+## Data input
+![input](https://user-images.githubusercontent.com/78701533/174580231-b2bd0d85-dc1f-4c6e-8ef8-463b7c1963e8.png)
 
-The cprTypes component has been omitted for clarity because this class is used by virtually all other classes as the main method of interclass communication.
+The program expects to receive new serial data in the following format:
+* A header that describes the source of the data.
+* A data value.
+* A separation character.
+* Another data value. Etc...
+
+If desired, the header and separation characters can be changed simply by changing the appropriate strings in the CprTypes file.
+
+
+
+
+
+## User input 
+![scherm](https://user-images.githubusercontent.com/78701533/174582927-f08388a8-c368-41df-8feb-991ef971c41e.PNG)
+
+
+
+
+
+
+
+
+
 
 
 
