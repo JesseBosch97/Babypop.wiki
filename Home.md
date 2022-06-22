@@ -108,10 +108,10 @@ The software has the following classes:
 ### CprTypes.cpp
 ![cpr-types](https://user-images.githubusercontent.com/78701533/174453114-f280b486-7729-4067-b05c-c7b1972e0d02.png)
 
-### SerialData.cpp
+### SerialDataImpl.cpp
 ![SerialData](https://user-images.githubusercontent.com/78701533/174453124-55f8857d-fe8e-433b-a396-d34e950a134e.png)
 
-### FeedbackInteractor.cpp
+### FeedbackInteractorImpl.cpp
 ![FeedbackInteractor](https://user-images.githubusercontent.com/78701533/174453119-ed77a223-aad6-4cd1-bc64-87f6c87350de.png)
 
 ### CompressionFeedback.cpp
