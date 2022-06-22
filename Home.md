@@ -1,11 +1,8 @@
 Welcome to the Babypop wiki!
 
-# GUI
-![scherm](https://user-images.githubusercontent.com/78701533/174582927-f08388a8-c368-41df-8feb-991ef971c41e.PNG)
-
-The image above shows the GUI of the Baby Patient Simulator application. 
-
 To help students perform baby CPR during a practise session or an examination we made an application that gives real-time audio feedback on the different CPR actions.
+
+First we created a computer program that will play text-to-speech generated sound files that are downloaded from the internet. Then we connected devices like a ventilation volume sensor. Finally we wrote algorithms to evaluate the input and give appropriate voice feedback.
 
 So far, the four actions of CPR to be evaluated are:
 -	Chest compressions (feedback on bpm and depth)
@@ -13,12 +10,20 @@ So far, the four actions of CPR to be evaluated are:
 -	Finger position over heart 
 -	Head position 
 
+Beware, the evaluation of the head position has not been implemented in the software yet. 
+
 These actions are individually selectable to focus on one or more areas of the CPR. The allowed error on wrongful actions can be scaled to find the optimum trade-off between too much feedback and not enough.
 Too much feedback can annoy more than help the student. Not enough feedback is dangerous as it can cause the students to learn the wrong technique and then applying that to a real baby. 
+
 The voices themselves are configurable between male and female. At the moment, text-to-speech samples are used. When a definitive word list is compiled after testing with students, real voices can be recorded.
 
+The baby weight is configurable as well. This is used in the ventilation evaluation.​ The correct air volume in a ventilation is 6-8 ml per kg of body weight.
 
+# GUI
+![scherm](https://user-images.githubusercontent.com/78701533/174582927-f08388a8-c368-41df-8feb-991ef971c41e.PNG)
 
+The image above shows the GUI of the Baby Patient Simulator application. 
+It has buttons for all the aforementioned functionality. Additionally, it has a big round button to simulate compressions. This button was initially created for testing purposes. It can quickly show if the whole system is working. As of yet, there has been no reason to remove it.
 
 # Software diagrams
 Most of these diagrams were created with plantuml. The source code for plantuml can be found at LINK HERE, should you wish the make changes and regenerate the diagram.
